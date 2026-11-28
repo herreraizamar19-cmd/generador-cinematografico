@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Centro de Control</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10131c;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 245px;
+    background: #171c29;
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    padding: 12px;
+    margin-bottom: 25px;
+    color: #ff9f43;
+}
+
+.logo i {
+    margin-right: 8px;
+}
+
+.menu-title {
+    color: #8290a7;
+    font-size: 12px;
+    padding: 12px;
+}
+
+.menu button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #c4cada;
+    text-align: left;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.menu button i {
+    width: 25px;
+}
+
+.menu button:hover,
+.menu button.active {
+    background: #ff9418;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #8290a7;
+    font-size: 12px;
+    padding: 12px;
+}
+
+/* CONTENIDO */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    height: 65px;
+    background: #171c29;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    gap: 12px;
+}
+
+.topbar h3 {
+    font-size: 17px;
+}
+
+.search {
+    background: #252c3d;
+    border: 1px solid #343e53;
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+    width: min(250px, 48%);
+    outline: none;
+}
+
+.content {
+    flex: 1;
+    overflow: auto;
+    padding: 20px;
+}
+
+/* INICIO */
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #9ca8bc;
+}
+
+.section-title {
+    margin: 22px 0 14px;
+    font-size: 17px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
+    gap: 14px;
+}
+
+.card {
+    background: #1c2332;
+    border: 1px solid #30394b;
+    border-radius: 12px;
+    padding: 20px 14px;
+    cursor: pointer;
+    transition: .2s;
+    min-height: 115px;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: #ff9418;
+    background: #252d40;
+}
+
+.card i {
+    font-size: 25px;
+    color: #ff9f43;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.card p {
+    color: #929eb3;
+    font-size: 12px;
+}
+
+/* VISOR */
+
+.viewer {
+    display: none;
+    height: 100%;
+    flex-direction: column;
+}
+
+.viewer.active {
+    display: flex;
+}
+
+.viewer-bar {
+    background: #1c2332;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.viewer-bar h3 {
+    font-size: 14px;
+}
+
+.viewer-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.viewer-actions button {
+    background: #ff9418;
+    border: none;
+    color: white;
+    padding: 9px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.viewer-actions button:hover {
+    background: #e77c00;
+}
+
+#webFrame {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: white;
+}
+
+.notice {
+    background: #272d3b;
+    color: #d1d7e3;
+    padding: 10px;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media(max-width:650px) {
+    .sidebar {
+        width: 65px;
+        padding: 12px 5px;
+    }
+
+    .logo {
+        font-size: 0;
+        text-align: center;
+        padding: 12px 0;
+    }
+
+    .logo i {
+        font-size: 22px;
+        margin: 0;
+    }
+
+    .menu-title,
+    .menu span,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .menu button {
+        text-align: center;
+        padding: 15px 5px;
+    }
+
+    .menu button i {
+        font-size: 18px;
+        width: auto;
+    }
+
+    .content {
+        padding: 12px;
+    }
+
+    .welcome h1 {
+        font-size: 21px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+        gap: 9px;
+    }
+
+    .card {
+        padding: 14px 10px;
+    }
+
+    .topbar {
+        padding: 0 10px;
+    }
+
+    .topbar h3 {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- MENU -->
+
+<aside class="sidebar">
+
+<div class="logo">
+<i class="fas fa-bolt"></i> MI CONTROL
+</div>
+
+<div class="menu">
+
+<div class="menu-title">PRINCIPAL</div>
+
+<button class="active" onclick="inicio(this)">
+<i class="fas fa-house"></i>
+<span>Inicio</span>
+</button>
+
+<div class="menu-title">CREACIÓN</div>
+
+<button onclick="abrir('guiones',this)">
+<i class="fas fa-file-lines"></i>
+<span>Fábrica de guiones</span>
+</button>
+
+<button onclick="abrir('narracion',this)">
+<i class="fas fa-microphone"></i>
+<span>Narración</span>
+</button>
+
+<button onclick="abrir('prompts',this)">
+<i class="fas fa-image"></i>
+<span>Prompts de imágenes</span>
+</button>
+
+<button onclick="abrir('flow',this)">
+<i class="fas fa-film"></i>
+<span>Google Flow</span>
+</button>
+
+<button onclick="abrir('generador',this)">
+<i class="fas fa-clapperboard"></i>
+<span>Generador de video</span>
+</button>
+
+<button onclick="abrir('nnrecords',this)">
+<i class="fas fa-music"></i>
+<span>NN Records</span>
+</button>
+
+<div class="menu-title">PUBLICACIÓN</div>
+
+<button onclick="abrir('youtube',this)">
+<i class="fab fa-youtube"></i>
+<span>YouTube Studio</span>
+</button>
+
+<button onclick="abrir('facebook',this)">
+<i class="fab fa-facebook"></i>
+<span>Facebook</span>
+</button>
+
+<button onclick="abrir('tiktok',this)">
+<i class="fab fa-tiktok"></i>
+<span>TikTok</span>
+</button>
+
+<button onclick="abrir('playlist',this)">
+<i class="fas fa-list"></i>
+<span>Playlist</span>
+</button>
+
+</div>
+
+<div class="sidebar-footer">
+MI CENTRO DE CONTROL<br>
+Versión 2.0
+</div>
+
+</aside>
+
+<!-- AREA PRINCIPAL -->
+
+<main class="main">
+
+<header class="topbar">
+<h3 id="pageTitle">
+<i class="fas fa-house"></i> Inicio
+</h3>
+
+<input
+class="search"
+id="search"
+type="search"
+placeholder="Buscar herramienta..."
+oninput="buscar()">
+</header>
+
+<div class="content" id="content">
+
+<!-- INICIO -->
+
+<div id="home">
+
+<div class="welcome">
+<h1>Centro de creación de contenido</h1>
+<p>Administra tus herramientas desde un solo lugar.</p>
+</div>
+
+<h2 class="section-title">Creación de contenido</h2>
+
+<div class="cards">
+
+<div class="card" data-name="guiones" onclick="abrir('guiones')">
+<i class="fas fa-file-lines"></i>
+<h3>Fábrica de guiones</h3>
+<p>Crear historias y guiones.</p>
+</div>
+
+<div class="card" data-name="narracion" onclick="abrir('narracion')">
+<i class="fas fa-microphone"></i>
+<h3>Narración</h3>
+<p>Generar voces.</p>
+</div>
+
+<div class="card" data-name="prompts" onclick="abrir('prompts')">
+<i class="fas fa-image"></i>
+<h3>Prompts de imágenes</h3>
+<p>Crear instrucciones visuales.</p>
+</div>
+
+<div class="card" data-name="flow" onclick="abrir('flow')">
+<i class="fas fa-film"></i>
+<h3>Google Flow</h3>
+<p>Crear videos con IA.</p>
+</div>
+
+<div class="card" data-name="generador" onclick="abrir('generador')">
+<i class="fas fa-clapperboard"></i>
+<h3>Generador de video</h3>
+<p>Producción cinematográfica.</p>
+</div>
+
+<div class="card" data-name="nnrecords" onclick="abrir('nnrecords')">
+<i class="fas fa-music"></i>
+<h3>NN Records</h3>
+<p>Herramientas de audio.</p>
+</div>
+
+</div>
+
+<h2 class="section-title">Publicación y distribución</h2>
+
+<div class="cards">
+
+<div class="card" data-name="youtube" onclick="abrir('youtube')">
+<i class="fab fa-youtube"></i>
+<h3>YouTube Studio</h3>
+<p>Administrar videos.</p>
+</div>
+
+<div class="card" data-name="facebook" onclick="abrir('facebook')">
+<i class="fab fa-facebook"></i>
+<h3>Facebook</h3>
+<p>Publicar contenido.</p>
+</div>
+
+<div class="card" data-name="tiktok" onclick="abrir('tiktok')">
+<i class="fab fa-tiktok"></i>
+<h3>TikTok</h3>
+<p>Distribuir videos.</p>
+</div>
+
+<div class="card" data-name="playlist" onclick="abrir('playlist')">
+<i class="fas fa-list"></i>
+<h3>Playlist</h3>
+<p>Ver tus listas.</p>
+</div>
+
+</div>
+</div>
+
+<!-- VISOR -->
+
+<div class="viewer" id="viewer">
+
+<div class="viewer-bar">
+
+<h3 id="toolName">Herramienta</h3>
+
+<div class="viewer-actions">
+
+<button onclick="recargar()">
+<i class="fas fa-rotate"></i>
+</button>
+
+<button onclick="nuevaPestana()">
+<i class="fas fa-external-link-alt"></i>
+</button>
+
+<button onclick="inicio()">
+<i class="fas fa-house"></i>
+</button>
+
+</div>
+</div>
+
+<div class="notice">
+Si la página no se muestra, utiliza el botón de abrir en una pestaña.
+</div>
+
+<iframe
+id="webFrame"
+title="Herramienta seleccionada"
+allow="clipboard-read; clipboard-write; fullscreen"
+></iframe>
+
+</div>
+
+</div>
+</main>
+</div>
+
+<script>
+
+/* LISTA DE HERRAMIENTAS */
+
+const herramientas = {
+
+guiones: {
+nombre: "Fábrica de guiones",
+url: "https://herreraizamar19-cmd.github.io/fabrica-de-guiones-ia/"
+},
+
+narracion: {
+nombre: "Narración",
+url: "https://fish.audio/m/68b8138f0033450680786a737440b001"
+},
+
+prompts: {
+nombre: "Prompts de imágenes",
+url: "https://herreraizamar19-cmd.github.io/servicio-de-creacion-de-webs/pimg.html"
+},
+
+flow: {
+nombre: "Google Flow",
+url: "https://flow.google.com/?pli=1"
+},
+
+nnrecords: {
+nombre: "NN Records",
+url: "https://nnrecords.app/"
+},
+
+generador: {
+nombre: "Generador de video",
+url: "https://herreraizamar19-cmd.github.io/generador-cinematografico/"
+},
+
+youtube: {
+nombre: "YouTube Studio",
+url: "https://studio.youtube.com"
+},
+
+facebook: {
+nombre: "Facebook",
+url: "https://business.facebook.com"
+},
+
+tiktok: {
+nombre: "TikTok",
+url: "https://www.tiktok.com/es/"
+},
+
+playlist: {
+nombre: "Playlist",
+url: "https://youtube.com/playlist?list=PLIq1ubK2UPGa1_hoONdQ0l32TrohPD1h7&si=c1u8UfYaqAfih-As"
+}
+
+};
+
+let urlActual = "";
+
+/* ABRIR HERRAMIENTA */
+
+function abrir(id, boton) {
+
+const herramienta = herramientas[id];
+
+if(!herramienta) return;
+
+urlActual = herramienta.url;
+
+document.getElementById("home").style.display = "none";
+
+const viewer = document.getElementById("viewer");
+
+viewer.classList.add("active");
+
+document.getElementById("toolName").textContent =
+herramienta.nombre;
+
+document.getElementById("pageTitle").textContent =
+herramienta.nombre;
+
+document.getElementById("webFrame").src =
+herramienta.url;
+
+document.querySelectorAll(".menu button").forEach(b => {
+b.classList.remove("active");
+});
+
+if(boton) boton.classList.add("active");
+
+}
+
+/* VOLVER AL INICIO */
+
+function inicio(boton) {
+
+document.getElementById("home").style.display = "block";
+
+document.getElementById("viewer").classList.remove("active");
+
+document.getElementById("pageTitle").textContent = "Inicio";
+
+document.querySelectorAll(".menu button").forEach(b => {
+b.classList.remove("active");
+});
+
+if(boton) boton.classList.add("active");
+
+}
+
+/* RECARGAR */
+
+function recargar() {
+if(urlActual) {
+document.getElementById("webFrame").src = urlActual;
+}
+}
+
+/* ABRIR EN PESTAÑA NUEVA */
+
+function nuevaPestana() {
+if(urlActual) {
+window.open(urlActual, "_blank", "noopener");
+}
+}
+
+/* BUSCADOR */
+
+function buscar() {
+
+let texto = document.getElementById("search").value.toLowerCase();
+
+document.getElementById("home").style.display = "block";
+document.getElementById("viewer").classList.remove("active");
+
+document.querySelectorAll(".card").forEach(card => {
+
+let nombre = card.innerText.toLowerCase();
+
+card.style.display = nombre.includes(texto) ? "block" : "none";
+
+});
+
+document.getElementById("pageTitle").textContent = "Buscar herramientas";
+
+}
+
+</script>
+
+</body>
+</html>
