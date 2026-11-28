@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131b">
+  <title>Generador Cinematográfico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🎬 Generador Cinematográfico</h1>
+  <p>Convierte tus narraciones e imágenes en videos automáticamente.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1. Narración</h2>
+    <input type="file" id="audio" accept="audio/*">
+    <p id="audioInfo">Ninguna narración seleccionada</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Tus imágenes</h2>
+    <input type="file" id="images" accept="image/*" multiple>
+    <div id="imageList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Configuración</h2>
+
+    <label for="format">Formato del video</label>
+    <select id="format">
+      <option value="vertical">Vertical 9:16</option>
+      <option value="horizontal">Horizontal 16:9</option>
+    </select>
+
+    <label for="music">Música de fondo (opcional)</label>
+    <input type="file" id="music" accept="audio/*">
+
+    <label for="effects">Efectos de cámara</label>
+    <select id="effects">
+      <option value="all">Automáticos variados</option>
+      <option value="zoom">Zoom cinematográfico</option>
+      <option value="pan">Movimiento lateral</option>
+    </select>
+  </section>
+
+  <section class="panel">
+    <h2>4. Vista previa</h2>
+    <div id="preview">
+      <p>Tu video aparecerá aquí</p>
+    </div>
+    <button id="generate">GENERAR VIDEO</button>
+    <p id="status">Esperando archivos...</p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
